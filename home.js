@@ -15,7 +15,7 @@
   // when the lens changes.
   const pick = document.querySelector(".lens-list.pick");
   const useLens = () => {
-    for (const a of document.querySelectorAll("a.card[href]")) a.href = a.getAttribute("href").replace(/[^/]+\.html$/, (lens || lenses[0]) + ".html");
+    for (const a of document.querySelectorAll("a.card[data-topics]")) a.href = a.getAttribute("href").replace(/[^/]+\.html$/, (lens || lenses[0]) + ".html");
     if (pick) for (const b of pick.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.value === (lens || lenses[0])));
   };
   if (pick) {
@@ -50,7 +50,7 @@
     loading = true;
     fetch(base + "search.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
       index = d.articles.map(([path, sin, topic, lensName, text]) =>
-        ({ path, title: `${sin}: ${topic} (${lensName})`, text, hay: fold(text), head: fold(`${sin} ${topic} ${lensName}`) }));
+        ({ path, title: lensName ? `${sin}: ${topic} (${lensName})` : `${sin}: ${topic}`, text, hay: fold(text), head: fold(`${sin} ${topic} ${lensName}`) }));
       apply();
     }).catch(() => { loading = false; });
   };

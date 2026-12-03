@@ -37,6 +37,7 @@ There is no backend. Articles are written in Markdown and pre-rendered to static
 | Loneliness and isolation (inner battle, phase 4) | Written (5 topics × 6 lenses), 2026-11-15. See "Inner battles" below |
 | Addiction and compulsion (inner battle, phase 4) | Written (5 topics × 6 lenses), 2026-11-15. See "Inner battles" below |
 | Burnout and apathy (inner battle, phase 4) | Written (5 topics × 6 lenses), 2026-11-15. See "Inner battles" below |
+| Silence (essay) | Written 2026-12-03 as one article (`Silence/index.md`) drawing on all six lenses together, with no sections or lens pages. `sins.json` marks it `"kind": "essay"` and `"article": true`. What was checked is in the note at the end of the article |
 
 Inner battles are not sins, so `sins.json` marks them `"kind": "inner-battle"` and the home page lists them in their own section. The plan is in `Inner-Battles.md`: 19 topics in phases, one topic per batch, each checked before the next.
 

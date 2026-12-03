@@ -37,6 +37,12 @@
       "title": "Inner battles",
       "label": "Inner battle",
       "intro": "Not sins, but other struggles where the opponent is our own mind, explored through the same lenses."
+    },
+    {
+      "id": "essay",
+      "title": "Essays",
+      "label": "Essay",
+      "intro": "Single articles on a wider question, written as one piece that draws on all the lenses together."
     }
   ],
   "sins": [
@@ -786,6 +792,14 @@
           "title": "A story"
         }
       ]
+    },
+    {
+      "id": "Silence",
+      "name": "Silence",
+      "kind": "essay",
+      "tagline": "When to hold your tongue, and when holding it does harm.",
+      "related": ["Wrath", "Denial-and-self-deception", "Loneliness-and-isolation"],
+      "article": true
     }
   ]
 }

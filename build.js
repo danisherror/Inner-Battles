@@ -275,6 +275,47 @@ function articlePage(sin, topic, lens, md, dates) {
 `;
 }
 
+// An essay is one article on its own (<Id>/index.md, "article": true in sins.json) that draws on every lens
+// together, so it has no sections, lens switch or compare page. The reader tools (Save, Read, notes, highlights)
+// key each article by a Topic/section/lens path, so they are left off this page for now.
+const essayUrl = s => `${SITE}/${s.id}/`;
+function essayPage(sin, md, dates) {
+  const kind = data.kinds.find(k => k.id === kindOf(sin));
+  const title = `${sin.name} - The Seven Sins`;
+  const description = summary(articleText(md));
+  const url = essayUrl(sin);
+  const image = shareImage(sin);
+  const graph = [
+    { "@type": "Article", headline: sin.name, description, url, mainEntityOfPage: url, inLanguage: "en", image: image.src, datePublished: dates.published, dateModified: dates.modified, about: sin.name, isPartOf: WEBSITE },
+    { "@type": "BreadcrumbList", itemListElement: [["The Seven Sins", `${SITE}/`], [sin.name, url]]
+      .map(([name, item], n) => ({ "@type": "ListItem", position: n + 1, name, item })) }
+  ];
+  const related = (sin.related || []).map(id => {
+    const r = data.sins.find(s => s.id === id);
+    if (!r) throw new Error(`${sin.id}: unknown related id "${id}" in sins.json`);
+    return r;
+  }).filter(r => r.topics);
+  const relatedNav = related.length ? `
+    <nav class="related" aria-labelledby="related-title"><h2 class="label" id="related-title">Related topics</h2><div class="related-list">${related.map(r => `<a href="../${r.id}/index.html"><strong>${esc(r.name)}</strong><span>${esc(r.tagline)}</span></a>`).join("")}</div></nav>` : "";
+  return head({ title, description, url, type: "article", depth: 1, graph, image }) + `<body>
+  ${siteBar("../index.html", `<a class="back" href="../index.html#kind-${kind.id}">&larr; All topics</a>${searchLink("../index.html")}`)}
+  <main class="wrap narrow">
+    <header class="page-head">
+      <p class="label">${esc(kind.label)}</p>
+      <h1 class="sin-title">${esc(sin.name)}</h1>
+      <p class="sin-tag">${esc(sin.tagline)}</p>
+    </header>
+    <article class="md" id="content">${articleBody(md, true)}</article>
+    <nav class="pager" aria-label="Continue reading"><a class="next" href="../index.html"><span class="label">Finished</span>Choose another topic</a></nav>${relatedNav}
+    ${toTop}
+  </main>
+  ${footer(`Educational and reflective content, not medical, psychological or religious authority. ${DISCLAIMER}`)}
+  <script src="../${ASSET["site.js"]}" defer></script>
+</body>
+</html>
+`;
+}
+
 // One section of one topic with every lens in the page. compare.js shows the chosen lenses side by side;
 // without JavaScript all of them are shown. The text is the articles' own, so the page is kept out of
 // search results and the sitemap.
@@ -309,6 +350,7 @@ function comparePage(sin, topic, mds) {
 function indexPage() {
   const card = s => {
     const inner = `<h3>${esc(s.name)}</h3><p>${esc(s.tagline)}</p>`;
+    if (s.article) return `<a class="card" href="${s.id}/index.html">${inner}</a>`;
     return s.topics
       ? `<a class="card" href="${articlePath(s, s.topics[0], data.lenses[0])}" data-topics="${s.topics.map(t => t.id).join(" ")}" data-total="${s.topics.length * data.lenses.length}">${inner}</a>`
       : `<div class="card disabled">${inner}<span class="soon">Coming soon</span></div>`;
@@ -316,7 +358,7 @@ function indexPage() {
   const sections = data.kinds.map(k => {
     const items = data.sins.filter(s => kindOf(s) === k.id).sort((a, b) => a.name.localeCompare(b.name, "en"));
     return items.length ? `<section aria-labelledby="kind-${k.id}">
-      <div class="section-head"><h2 class="section-title" id="kind-${k.id}">${esc(k.title)}</h2><span class="label">${items.length} topics</span></div>
+      <div class="section-head"><h2 class="section-title" id="kind-${k.id}">${esc(k.title)}</h2><span class="label">${items.length} ${items.length === 1 ? "topic" : "topics"}</span></div>
       <p class="section-intro">${esc(k.intro)}</p>
         <div class="grid">
           ${items.map(card).join("\n          ")}
@@ -565,6 +607,16 @@ function outputs() {
       out.set(`${s.id}/${t.id}/compare.html`, comparePage(s, t, mds));
     }
     home[1] = later(home[1], overview[1]);
+  }
+  // Search lists an essay with an empty lens name, which home.js leaves out of the title.
+  for (const s of data.sins.filter(s => s.article)) {
+    const path = `${s.id}/index`;
+    const md = fs.readFileSync(`${path}.md`, "utf8");
+    const d = dates[path] = datesOf(path, md);
+    out.set(`${path}.html`, essayPage(s, md, d));
+    articles.push([path, s.name, kindOf(s) === "essay" ? "Essay" : "", "", articleText(md)]);
+    urls.push([essayUrl(s), d.modified]);
+    home[1] = later(home[1], d.modified);
   }
   out.set("index.html", indexPage());
   out.set("progress.html", readingPage());
