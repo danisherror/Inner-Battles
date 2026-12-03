@@ -38,6 +38,31 @@ There is no backend. Articles are written in Markdown and pre-rendered to static
 | Addiction and compulsion (inner battle, phase 4) | Written (5 topics × 6 lenses), 2026-11-15. See "Inner battles" below |
 | Burnout and apathy (inner battle, phase 4) | Written (5 topics × 6 lenses), 2026-11-15. See "Inner battles" below |
 | Silence (essay) | Written 2026-12-03 as one article (`Silence/index.md`) drawing on all six lenses together, with no sections or lens pages. `sins.json` marks it `"kind": "essay"` and `"article": true`. What was checked is in the note at the end of the article |
+| Forgiveness (essay) | Written 2026-12-03 as one article (`Forgiveness/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Honesty and white lies (essay) | Written 2026-12-03 as one article (`Honesty-and-white-lies/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Solitude (essay) | Written 2026-12-03 as one article (`Solitude/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Saying no (essay) | Written 2026-12-03 as one article (`Saying-no/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Anger (essay) | Written 2026-12-03 as one article (`Anger/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Ambition (essay) | Written 2026-12-03 as one article (`Ambition/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Detachment (essay) | Written 2026-12-03 as one article (`Detachment/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Comparison (essay) | Written 2026-12-03 as one article (`Comparison/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Criticism and feedback (essay) | Written 2026-12-03 as one article (`Criticism-and-feedback/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Apology (essay) | Written 2026-12-03 as one article (`Apology/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Promises and vows (essay) | Written 2026-12-03 as one article (`Promises-and-vows/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Helping others (essay) | Written 2026-12-03 as one article (`Helping-others/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Trust (essay) | Written 2026-12-03 as one article (`Trust/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Ending a relationship (essay) | Written 2026-12-03 as one article (`Ending-a-relationship/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Competition (essay) | Written 2026-12-03 as one article (`Competition/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Self-care and self-denial (essay) | Written 2026-12-03 as one article (`Self-care-and-self-denial/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Changing your mind (essay) | Written 2026-12-03 as one article (`Changing-your-mind/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Expressing emotions (essay) | Written 2026-12-03 as one article (`Expressing-emotions/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Fear (essay) | Written 2026-12-03 as one article (`Fear/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Doubt (essay) | Written 2026-12-03 as one article (`Doubt/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Patience and waiting (essay) | Written 2026-12-03 as one article (`Patience-and-waiting/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Obedience and rebellion (essay) | Written 2026-12-03 as one article (`Obedience-and-rebellion/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Taking risks (essay) | Written 2026-12-03 as one article (`Taking-risks/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Giving and generosity (essay) | Written 2026-12-03 as one article (`Giving-and-generosity/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
+| Rest and work (essay) | Written 2026-12-03 as one article (`Rest-and-work/index.md`) drawing on all six lenses together, in the same shape as Silence. What was checked is in the note at the end of the article |
 
 Inner battles are not sins, so `sins.json` marks them `"kind": "inner-battle"` and the home page lists them in their own section. The plan is in `Inner-Battles.md`: 19 topics in phases, one topic per batch, each checked before the next.
 
